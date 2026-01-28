@@ -1,0 +1,24 @@
+G92 E0 ;Reset Extruder
+G28 ;Home
+G1 Z5.0 F3000 ;Move Z Axis up
+M211 S0       ; Deactivate boundaries (allows X to reach 240)
+; Move to Start Position (Bottom Right)
+G1 X240 Y1 F6000        ; Rapid move to brush start
+G1 Z0.9 F1500           ; Lower to your cleaning height
+; The Wipe (Y-axis strokes)
+G1 Y47 F4000            ; Stroke 1 (Up)
+G1 Y1 F4000             ; Stroke 2 (Down)
+G1 Y47 F4000            ; Stroke 3 (Up)
+G1 Y1 F4000             ; Stroke 4 (Down)
+G1 Y47 F4000            ; Stroke 5 (Up)
+G1 Y1 F4000             ; Stroke 6 (Down)
+G1 Y47 F4000            ; Stroke 7 (Up)
+G1 Z10 F3000            ; Lift nozzle safely
+M211 S1                 ; Reactivate boundaries (Safety back on)
+G1 X220 F3000           ; Move back into "legal" print area
+G1 X10.1 Y20 Z0.28 F5000.0 ;Move to start position
+G1 X10.1 Y200.0 Z0.28 F1500.0 E15 ;Draw the first line
+G1 X10.4 Y200.0 Z0.28 F5000.0 ;Move to side a little
+G1 X10.4 Y20 Z0.28 F1500.0 E30 ;Draw the second line
+G92 E0 ;Reset Extruder
+G1 Z2.0 F3000 ;Move Z Axis up
